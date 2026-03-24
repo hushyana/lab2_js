@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №2 | TechStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Tech<span>Store</span></div>
+    <div class="nav-links">
+        <a data-section="home" class="nav-link active">Головна</a>
+        <a data-section="news" class="nav-link">Новини</a>
+        <a data-section="catalog" class="nav-link">Каталог</a>
+    </div>
+    <div class="search-cart">
+        <input type="text" id="globalSearch" placeholder="Пошук товарів...">
+        <button class="cart-btn" id="openCartBtn">🛒 Кошик (<span id="cartCounter">0</span>)</button>
+    </div>
+</nav>
+
+<main class="container">
+    <section id="homeSection" class="section active-section">
+        <h2 class="section-title">🔥 Гарячі пропозиції</h2>
+        <div class="cards-grid" id="hotOffersGrid"></div>
+    </section>
+
+    <section id="newsSection" class="section">
+        <h2 class="section-title">📰 Новини</h2>
+        <div class="news-container">
+            <div class="news-buttons" id="newsButtons"></div>
+            <div class="news-detail" id="newsDetail"></div>
+        </div>
+    </section>
+
+    <section id="catalogSection" class="section">
+        <h2 class="section-title">📱 Каталог</h2>
+        <div class="filters-panel">
+            <div class="filter-group">
+                <label>Тип</label>
+                <select id="typeFilter">
+                    <option value="all">Усі</option>
+                    <option value="ноутбук">Ноутбуки</option>
+                    <option value="смартфон">Смартфони</option>
+                    <option value="планшет">Планшети</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Сортувати</label>
+                <select id="sortFilter">
+                    <option value="name_asc">Назва (А-Я)</option>
+                    <option value="name_desc">Назва (Я-А)</option>
+                    <option value="price_asc">Ціна ↑</option>
+                    <option value="price_desc">Ціна ↓</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Ціна від</label>
+                <input type="number" id="priceMin" value="0">
+            </div>
+            <div class="filter-group">
+                <label>Ціна до</label>
+                <input type="number" id="priceMax" value="70000">
+            </div>
+            <button class="apply-btn" id="applyFilters">Застосувати</button>
+        </div>
+        <div class="cards-grid" id="catalogGrid"></div>
+    </section>
+</main>
+
+<div id="cartWindow" class="cart-window">
+    <div class="cart-header">
+        <span>🛍️ Кошик</span>
+        <button id="closeCartWindow">✖️</button>
+    </div>
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div class="cart-total">Всього: <span id="cartTotalPrice">0</span> грн</div>
+</div>
+
+<div id="subscribeBanner" class="subscribe-banner">
+    <span>📧 Підпишіться на новини!</span>
+    <div>
+        <button id="acceptSubscribe">Так</button>
+        <button id="declineSubscribe">Ні</button>
+    </div>
+</div>
+
+<div id="modalAd" class="modal-ad">
+    <div class="modal-content">
+        <h3>🎉 Знижка 15%</h3>
+        <p>Промокод: TECH15</p>
+        <div class="timer-circle" id="timerDisplay">5</div>
+        <button id="closeModalBtn" class="close-modal-btn">Закрити</button>
+    </div>
+</div>
+
+<div id="scrollTop" class="scroll-top-btn">↑</div>
+
+<footer>TechStore © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
